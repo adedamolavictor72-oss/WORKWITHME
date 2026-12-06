@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with Adedamola Victor</title>
+<meta name="description" content="Tell me about your brand and goals. Social media, ads, design and video.">
+<meta name="theme-color" content="#0E0E0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E0E0F; --card:#161617; --field:#1B1B1D; --line:#2A2A2D; --text:#F5F3F0; --muted:#A5A5AB;
+    --orange:#FF5B1F; --orange-soft:#FF8A3D; --error:#FF9A8A;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.55;
+  }
+  a{color:inherit}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+  a:focus-visible, button:focus-visible, input:focus-visible{outline:3px solid var(--orange-soft); outline-offset:3px}
+
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-top:18px; padding-bottom:18px}
+  .logo{font-weight:700; font-size:1.05rem; text-decoration:none}
+  .pill{
+    display:inline-flex; align-items:center; gap:12px; text-decoration:none; font-weight:600; font-size:.92rem;
+    background:#fff; color:#111; border-radius:999px; padding:7px 7px 7px 18px;
+  }
+  .pill .ico{display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--orange); color:#fff}
+  .pill .ico svg{width:14px; height:14px}
+
+  .layout{display:grid; gap:18px; padding-bottom:64px}
+  @media (min-width:900px){
+    .layout{grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:22px; align-items:start}
+    .intro{position:sticky; top:24px}
+  }
+
+  .intro{
+    position:relative; overflow:hidden; border-radius:30px; color:#fff;
+    background:radial-gradient(110% 120% at 0% 0%, #FF8A3D 0%, #FF4B1F 28%, #9E2A12 58%, #1A0E0B 88%);
+    padding:clamp(28px,5vw,48px); min-height:340px; display:flex; flex-direction:column; justify-content:flex-end; gap:18px;
+  }
+  @media (min-width:900px){ .intro{min-height:560px} }
+  .intro::before{
+    content:""; position:absolute; inset:-25%; pointer-events:none;
+    background:radial-gradient(38% 38% at 70% 30%, rgba(255,170,90,.45), transparent 70%);
+    animation:drift 14s ease-in-out infinite alternate;
+  }
+  .intro > *{position:relative}
+  @keyframes drift{from{transform:translate(-8%,-4%) scale(1)} to{transform:translate(10%,8%) scale(1.15)}}
+  h1{margin:0; font-weight:800; font-size:clamp(2.7rem,9.5vw,4.9rem); line-height:.95; letter-spacing:-.035em}
+  .line{display:block; overflow:hidden; padding-bottom:.06em}
+  .line > span{display:block; transform:translateY(108%); animation:rise 1s cubic-bezier(.2,.8,.2,1) .15s forwards}
+  .line:nth-child(2) > span{animation-delay:.28s}
+  .line:nth-child(3) > span{animation-delay:.4s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .lede{margin:0; max-width:34ch; font-size:1.05rem; opacity:.9}
+
+  .form-card{background:var(--card); border:1px solid var(--line); border-radius:30px; padding:clamp(22px,4vw,40px)}
+  form{margin:0}
+  fieldset{border:0; padding:0; margin:0 0 28px; min-width:0}
+  legend,label.q{display:block; font-weight:600; font-size:1rem; margin:0 0 10px; padding:0}
+  .hint{display:block; font-weight:400; color:var(--muted); font-size:.9rem; margin-top:2px}
+  input[type=text]{
+    width:100%; font:inherit; color:var(--text); background:var(--field);
+    border:1.5px solid var(--line); border-radius:14px; padding:14px 16px;
+  }
+  input[type=text]::placeholder{color:var(--muted); opacity:.8}
+  input[type=text]:focus{border-color:var(--orange)}
+  .choices{display:grid; gap:8px}
+  .choice{
+    display:flex; align-items:center; gap:12px; cursor:pointer; margin:0; font-weight:500;
+    border:1.5px solid var(--line); border-radius:14px; padding:13px 16px; background:var(--field);
+  }
+  .choice input{width:18px; height:18px; margin:0; accent-color:var(--orange); flex:none}
+  .choice:has(input:checked){border-color:var(--orange); background:rgba(255,91,31,.12)}
+  .choice:has(input:focus-visible){outline:3px solid var(--orange-soft); outline-offset:2px}
+  .field-error{color:var(--error); font-size:.92rem; margin:8px 0 0}
+  .actions{display:grid; gap:12px; margin-top:8px}
+  @media (min-width:600px){ .actions{grid-template-columns:1fr 1fr} }
+  button{font:inherit; font-weight:700; cursor:pointer; border-radius:999px; padding:16px 20px; border:1.5px solid transparent}
+  .primary{background:linear-gradient(135deg,#FF8A3D,#FF4B1F); color:#fff}
+  .secondary{background:transparent; color:var(--text); border-color:var(--line)}
+  .secondary:hover{border-color:var(--text)}
+  .note{color:var(--muted); font-size:.9rem; margin:16px 0 0}
+  .done{display:none; margin-top:20px; padding:16px 18px; border-radius:16px; background:rgba(255,91,31,.12); border:1.5px solid var(--orange)}
+  .done.show{display:block}
+  .done p{margin:0}
+
+  @media (prefers-reduced-motion: reduce){
+    .intro::before{animation:none}
+    .line > span{animation:none; transform:none}
+  }
+</style>
+</head>
+<body>
+<header class="nav wrap">
+  <a class="logo" href="#top">Adedamola Victor</a>
+</header>
+
+<main class="wrap layout" id="top">
+  <section class="intro">
+    <h1><span class="line"><span>Work with</span></span><span class="line"><span>Adedamola</span></span><span class="line"><span>Victor</span></span></h1>
+    <p class="lede">Tell me about your brand and goals. I will review your page before we speak.</p>
+  </section>
+
+  <section class="form-card">
+    <form id="lead" novalidate>
+      <fieldset>
+        <label class="q" for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required>
+      </fieldset>
+
+      <fieldset>
+        <label class="q" for="business">Your business name</label>
+        <input type="text" id="business" name="business" autocomplete="organization" required>
+      </fieldset>
+
+      <fieldset>
+        <label class="q" for="handle">Your Instagram handle or website</label>
+        <input type="text" id="handle" name="handle" placeholder="@yourbrand or yourbrand.com" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>What do you need help with?<span class="hint">Tick all that apply.</span></legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="help" value="Content creation and posting"> Content creation and posting</label>
+          <label class="choice"><input type="checkbox" name="help" value="Reels, Shorts or TikTok editing"> Reels, Shorts or TikTok editing</label>
+          <label class="choice"><input type="checkbox" name="help" value="Graphic design"> Graphic design</label>
+          <label class="choice"><input type="checkbox" name="help" value="Community management (comments and DMs)"> Community management (comments and DMs)</label>
+          <label class="choice"><input type="checkbox" name="help" value="YouTube channel growth"> YouTube channel growth</label>
+          <label class="choice"><input type="checkbox" name="help" value="Meta Ads"> Meta Ads</label>
+          <label class="choice"><input type="checkbox" name="help" value="Not sure yet"> Not sure yet</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What's your monthly budget for social media management?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="budget" value="Under $300"> Under $300</label>
+          <label class="choice"><input type="radio" name="budget" value="$300 to $500"> $300 to $500</label>
+          <label class="choice"><input type="radio" name="budget" value="$500 to $800"> $500 to $800</label>
+          <label class="choice"><input type="radio" name="budget" value="$800 to $1,200"> $800 to $1,200</label>
+          <label class="choice"><input type="radio" name="budget" value="$1,200 or more"> $1,200 or more</label>
+        </div>
+        <p class="field-error" id="budget-error" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>When would you like to start?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="start" value="Right away"> Right away</label>
+          <label class="choice"><input type="radio" name="start" value="Within 2 weeks"> Within 2 weeks</label>
+          <label class="choice"><input type="radio" name="start" value="Next month"> Next month</label>
+          <label class="choice"><input type="radio" name="start" value="Just exploring"> Just exploring</label>
+        </div>
+        <p class="field-error" id="start-error" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <label class="q" for="heard">How did you hear about me?</label>
+        <input type="text" id="heard" name="heard">
+      </fieldset>
+
+      <p class="field-error" id="form-error" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" class="primary" id="send-wa">Send on WhatsApp</button>
+        <button type="button" class="secondary" id="send-mail">Send by email</button>
+      </div>
+      <p class="note">Your answers open as a ready-to-send message. Press send to finish.</p>
+
+      <div class="done" id="done" role="status">
+        <p>Your message is ready. Press send in WhatsApp or your email app and I'll be in touch.</p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+  var WHATSAPP = "2347018550087";
+  var EMAIL = "adedamolaodole@gmail.com";
+  var form = document.getElementById("lead");
+
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function checked(name){
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function setError(id, text){ document.getElementById(id).textContent = text; }
+
+  function validate(){
+    var ok = true;
+    setError("budget-error", ""); setError("start-error", ""); setError("form-error", "");
+    if (!val("name") || !val("business") || !val("handle")){
+      setError("form-error", "Please fill in your name, business name and Instagram handle or website.");
+      ok = false;
+    }
+    if (!checked("budget")){ setError("budget-error", "Choose a monthly budget range."); ok = false; }
+    if (!checked("start")){ setError("start-error", "Choose when you'd like to start."); ok = false; }
+    if (!ok){
+      var first = form.querySelector(".field-error:not(:empty)");
+      if (first) first.scrollIntoView({behavior: "smooth", block: "center"});
+    }
+    return ok;
+  }
+
+  function buildMessage(){
+    var help = Array.prototype.map.call(
+      form.querySelectorAll('input[name="help"]:checked'), function(i){ return i.value; }
+    ).join(", ") || "Not specified";
+    return [
+      "Hi Adedamola, I'd like to work with you.",
+      "",
+      "Name: " + val("name"),
+      "Business: " + val("business"),
+      "Instagram or website: " + val("handle"),
+      "Need help with: " + help,
+      "Monthly budget: " + checked("budget"),
+      "Start: " + checked("start"),
+      "Heard about you: " + (val("heard") || "Not specified")
+    ].join("\n");
+  }
+
+  function showDone(){ document.getElementById("done").classList.add("show"); }
+
+  document.getElementById("send-wa").addEventListener("click", function(){
+    if (!validate()) return;
+    showDone();
+    window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(buildMessage());
+  });
+
+  document.getElementById("send-mail").addEventListener("click", function(){
+    if (!validate()) return;
+    showDone();
+    window.location.href = "mailto:" + EMAIL +
+      "?subject=" + encodeURIComponent("Work with Adedamola Victor: " + val("business")) +
+      "&body=" + encodeURIComponent(buildMessage());
+  });
+</script>
+</body>
+</html>
